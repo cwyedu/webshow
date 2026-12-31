@@ -1,0 +1,949 @@
+/* ==========================================================================
+   電腦遊戲製作課程專題 - MakeCode Arcade / Game:Bit
+   現代簡約亮色系共享樣式表 (style.css)
+   ========================================================================== */
+
+/* ---------- 1. 現代無襯線字體引入 ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+
+/* ---------- 2. 現代亮色系設計變數 ---------- */
+:root {
+  /* 背景與表面色 */
+  --bg-page: #f6f8fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-muted: #f8fafc;
+
+  /* 文字階層色 */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* 邊框色 */
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* 品牌主色 */
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: #eff6ff;
+  --brand-soft-border: #bfdbfe;
+
+  /* 各遊戲專屬現代柔和強調色 */
+  --mario: #e11d48;
+  --mario-hover: #be123c;
+  --mario-soft-1: #fff1f2;
+  --mario-soft-2: #ffe4e6;
+  --mario-border: #fecdd3;
+
+  --asteroid: #ea580c;
+  --asteroid-hover: #c2410c;
+  --asteroid-soft-1: #fff7ed;
+  --asteroid-soft-2: #ffedd5;
+  --asteroid-border: #fed7aa;
+
+  --invaders: #059669;
+  --invaders-hover: #047857;
+  --invaders-soft-1: #ecfdf5;
+  --invaders-soft-2: #d1fae5;
+  --invaders-border: #a7f3d0;
+
+  /* 當前分頁主題色 (可由 body.theme-* 覆寫) */
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
+  --accent-soft-1: #eff6ff;
+  --accent-soft-2: #dbeafe;
+  --accent-border: #bfdbfe;
+
+  /* 字體堆疊 */
+  --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+
+  /* 圓角與柔和陰影 */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 45px -18px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* 分頁專屬主題色覆寫 */
+body.theme-mario {
+  --accent: var(--mario);
+  --accent-hover: var(--mario-hover);
+  --accent-soft-1: var(--mario-soft-1);
+  --accent-soft-2: var(--mario-soft-2);
+  --accent-border: var(--mario-border);
+}
+
+body.theme-asteroid {
+  --accent: var(--asteroid);
+  --accent-hover: var(--asteroid-hover);
+  --accent-soft-1: var(--asteroid-soft-1);
+  --accent-soft-2: var(--asteroid-soft-2);
+  --accent-border: var(--asteroid-border);
+}
+
+body.theme-invaders {
+  --accent: var(--invaders);
+  --accent-hover: var(--invaders-hover);
+  --accent-soft-1: var(--invaders-soft-1);
+  --accent-soft-2: var(--invaders-soft-2);
+  --accent-border: var(--invaders-border);
+}
+
+/* ---------- 3. 基礎重設與柔和亮色背景 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 14%, rgba(16, 185, 129, 0.07), transparent 34%),
+    radial-gradient(circle at 50% 95%, rgba(244, 63, 94, 0.05), transparent 40%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+/* ---------- 4. 頁面容器與骨架 ---------- */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.site-main {
+  flex: 1;
+  padding: 40px 0 72px;
+}
+
+/* ---------- 5. 毛玻璃頂部導覽列 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-link:hover {
+  color: var(--brand);
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.nav-link.is-active {
+  background: var(--accent-soft-1);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+
+/* ---------- 6. 主頁 Hero 區 ---------- */
+.hero-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 52px 40px;
+  margin-bottom: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 50%, #10b981 100%);
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-soft-border);
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.hero-title {
+  margin: 0 auto 14px;
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.hero-title .accent-text {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-lead {
+  margin: 0 auto;
+  max-width: 62ch;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ---------- 7. 通用內容卡片 ---------- */
+.content-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+  margin-bottom: 28px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.section-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.prose-text {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 76ch;
+}
+
+.prose-text + .prose-text {
+  margin-top: 12px;
+}
+
+/* ---------- 8. 遊戲卡片網格 ---------- */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.game-card--mario:hover { border-color: var(--mario-border); }
+.game-card--asteroid:hover { border-color: var(--asteroid-border); }
+.game-card--invaders:hover { border-color: var(--invaders-border); }
+
+.card-visual {
+  position: relative;
+  padding: 32px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 176px;
+}
+
+.game-card--mario .card-visual {
+  background: linear-gradient(135deg, var(--mario-soft-1), var(--mario-soft-2));
+}
+
+.game-card--asteroid .card-visual {
+  background: linear-gradient(135deg, var(--asteroid-soft-1), var(--asteroid-soft-2));
+}
+
+.game-card--invaders .card-visual {
+  background: linear-gradient(135deg, var(--invaders-soft-1), var(--invaders-soft-2));
+}
+
+.card-index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.card-icon {
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.12));
+  transition: transform 0.22s ease;
+}
+
+.game-card:hover .card-icon {
+  transform: scale(1.06);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px;
+}
+
+.card-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.game-card--mario .card-tag {
+  background: var(--mario-soft-1);
+  color: var(--mario);
+}
+
+.game-card--asteroid .card-tag {
+  background: var(--asteroid-soft-1);
+  color: var(--asteroid);
+}
+
+.game-card--invaders .card-tag {
+  background: var(--invaders-soft-1);
+  color: var(--invaders);
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card-desc {
+  margin: 0 0 22px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+/* ---------- 9. 現代化按鈕 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+.btn--mario {
+  background: var(--mario);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.22);
+}
+
+.btn--mario:hover {
+  background: var(--mario-hover);
+  color: #ffffff;
+}
+
+.btn--asteroid {
+  background: var(--asteroid);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.22);
+}
+
+.btn--asteroid:hover {
+  background: var(--asteroid-hover);
+  color: #ffffff;
+}
+
+.btn--invaders {
+  background: var(--invaders);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+}
+
+.btn--invaders:hover {
+  background: var(--invaders-hover);
+  color: #ffffff;
+}
+
+.btn--secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn--secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+/* ---------- 10. 遊戲分頁 Hero 與麵包屑 ---------- */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.breadcrumb a {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.game-hero {
+  background: linear-gradient(135deg, var(--accent-soft-1) 0%, #ffffff 68%);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 36px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.game-hero-info {
+  flex: 1 1 380px;
+}
+
+.game-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.game-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.game-hero-visual {
+  flex: 0 0 auto;
+  width: 124px;
+  height: 124px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ---------- 11. 現代簡潔規格表格 ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+}
+
+.spec-table thead th {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.spec-table th[scope="row"],
+.spec-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+  font-size: 0.96rem;
+}
+
+.spec-table th[scope="row"] {
+  width: 22%;
+  min-width: 132px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-muted);
+}
+
+.spec-table td {
+  color: var(--text-secondary);
+}
+
+.spec-table tbody tr:last-child th,
+.spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.spec-table tbody tr:hover td {
+  background: #fafcff;
+}
+
+/* ---------- 12. 現代簡約遊戲模擬視窗 (iframe) ---------- */
+.preview-window {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.window-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.window-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.window-dots .dot-red { background: #fb7185; }
+.window-dots .dot-amber { background: #fbbf24; }
+.window-dots .dot-green { background: #34d399; }
+
+.window-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.embed-stage {
+  padding: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.arcade-embed-container {
+  position: relative;
+  height: 0;
+  padding-bottom: 84%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e2e8f0;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.arcade-embed-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.embed-note {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-soft-border);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.embed-note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  color: var(--brand);
+  word-break: break-all;
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+/* ---------- 13. 頁尾 ---------- */
+.site-footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-light);
+  padding: 24px 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- 14. 響應式斷點 ---------- */
+@media (max-width: 960px) {
+  .game-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .site-main {
+    padding: 24px 0 48px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-link {
+    font-size: 0.86rem;
+    padding: 6px 11px;
+  }
+
+  .hero-section {
+    padding: 36px 20px;
+  }
+
+  .content-card {
+    padding: 22px 18px;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-hero {
+    padding: 24px 20px;
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .game-hero-visual {
+    width: 96px;
+    height: 96px;
+  }
+
+  /* 手機版規格表垂直堆疊，閱讀更清楚 */
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th[scope="row"],
+  .spec-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .spec-table tr {
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .spec-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .spec-table th[scope="row"] {
+    padding: 12px 16px 6px;
+    border-bottom: none;
+    color: var(--accent);
+    font-size: 0.86rem;
+  }
+
+  .spec-table td {
+    padding: 0 16px 14px;
+    border-bottom: none;
+  }
+
+  .embed-stage {
+    padding: 14px;
+  }
+
+  .arcade-embed-container {
+    padding-bottom: 100%;
+  }
+
+  .page-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------- 15. 尊重減少動態偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .game-card,
+  .card-icon,
+  .btn,
+  .nav-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- [替換此處] 修改為該遊戲名稱 -->
+  <title>[遊戲名稱]｜電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- [替換此處] 可依遊戲切換主題色：theme-mario / theme-asteroid / theme-invaders（或留空使用預設藍色） -->
+<body>
+  <!-- 頂部導覽列（與主頁保持統一） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4"/>
+            <path d="M8 12h4M10 10v4"/>
+            <circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="18.5" cy="13" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>MakeCode Arcade 專題展</span>
+      </a>
+      <nav class="top-nav" aria-label="主要導覽">
+        <a class="nav-link" href="index.html">首頁</a>
+        <a class="nav-link" href="mario.html">瑪利歐吃香菇</a>
+        <a class="nav-link" href="asteroid.html">隕石危機</a>
+        <a class="nav-link" href="invaders.html">太空侵略者</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <!-- 麵包屑導覽 -->
+      <nav class="breadcrumb" aria-label="麵包屑">
+        <a href="index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <!-- [替換此處] 修改為該遊戲名稱 -->
+        <span>[遊戲名稱]</span>
+      </nav>
+
+      <!-- 遊戲標題與介紹區塊 -->
+      <section class="game-hero" aria-labelledby="game-title">
+        <div class="game-hero-info">
+          <!-- [替換此處] 遊戲分類標籤 -->
+          <span class="game-badge">遊戲分頁範本 • Game Template</span>
+          <!-- [替換此處] 遊戲標題 -->
+          <h1 id="game-title" class="game-title">[請輸入遊戲名稱]</h1>
+          <!-- [替換此處] 遊戲介紹段落 -->
+          <p class="prose-text">
+            [請在此輸入遊戲介紹段落。例如：說明遊戲背景設定、玩家需要達成的核心目標，以及在 MakeCode Arcade / Game:Bit 上製作時運用的程式設計概念。]
+          </p>
+        </div>
+
+        <!-- [替換此處] 遊戲代表圖示（可替換為對應 SVG 或圖片） -->
+        <div class="game-hero-visual" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4" fill="#eff6ff"/>
+            <path d="M8 12h4M10 10v4"/>
+            <circle cx="16.2" cy="11" r="1.2" fill="#2563eb" stroke="none"/>
+            <circle cx="18.2" cy="13" r="1.2" fill="#2563eb" stroke="none"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 遊戲規格表格區塊 -->
+      <section class="content-card" aria-labelledby="spec-title">
+        <div class="section-header">
+          <div>
+            <h2 id="spec-title" class="section-title">遊戲規格表</h2>
+            <p class="section-subtitle">快速掌握本作品的玩法設計、平台與挑戰目標</p>
+          </div>
+          <span class="section-badge">Specification</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">規格項目</th>
+                <th scope="col">內容說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">遊戲名稱</th>
+                <td>[請填入遊戲名稱]</td>
+              </tr>
+              <tr>
+                <th scope="row">類型</th>
+                <td>[例如：動作收集 / 太空閃避 / 經典射擊]</td>
+              </tr>
+              <tr>
+                <th scope="row">平台</th>
+                <td>MakeCode Arcade / Game:Bit</td>
+              </tr>
+              <tr>
+                <th scope="row">角色</th>
+                <td>[請填入玩家操控角色與敵人／道具說明]</td>
+              </tr>
+              <tr>
+                <th scope="row">目標</th>
+                <td>[請填入通關條件、得分目標或生存目標]</td>
+              </tr>
+              <tr>
+                <th scope="row">基本玩法</th>
+                <td>[請填入方向鍵、A/B 按鈕操作方式與核心互動]</td>
+              </tr>
+              <tr>
+                <th scope="row">難度提升</th>
+                <td>[請填入隨時間或分數遞增的挑戰機制]</td>
+              </tr>
+              <tr>
+                <th scope="row">額外挑戰</th>
+                <td>[請填入進階挑戰、特殊道具、連擊或隱藏關卡]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 遊戲嵌入區塊 -->
+      <section class="content-card" aria-labelledby="play-title">
+        <div class="section-header">
+          <div>
+            <h2 id="play-title" class="section-title">線上試玩</h2>
+            <p class="section-subtitle">透過內嵌 MakeCode Arcade 模擬器立即體驗</p>
+          </div>
+          <span class="section-badge">Live Preview</span>
+        </div>
+
+        <div class="preview-window">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-amber"></span>
+              <span class="dot-green"></span>
+            </span>
+            <span class="window-label">MakeCode Arcade 模擬器</span>
+          </div>
+
+          <div class="embed-stage">
+            <!-- [替換此處] 將 src 改為你的 MakeCode Arcade 分享嵌入網址，或直接替換為你的 iframe 程式碼 -->
+            <div class="arcade-embed-container">
+              <iframe
+                src="https://arcade.makecode.com/---placeholder-game-id"
+                title="MakeCode Arcade 遊戲試玩畫面"
+                allowfullscreen="allowfullscreen"
+                sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
+                loading="lazy"
+                frameborder="0">
+              </iframe>
+            </div>
+
+            <div class="controls-bar" aria-label="鍵盤操作說明">
+              <span class="kbd-group"><kbd class="kbd">↑↓←→</kbd> / <kbd class="kbd">WASD</kbd> 移動</span>
+              <span class="kbd-group"><kbd class="kbd">Space</kbd> / <kbd class="kbd">Z</kbd> A 鈕</span>
+              <span class="kbd-group"><kbd class="kbd">X</kbd> B 鈕</span>
+            </div>
+
+            <p class="embed-note">
+              嵌入提示：目前使用佔位符網址 <code>https://arcade.makecode.com/---placeholder-game-id</code>。請至 MakeCode Arcade 發布專案並取得分享連結後替換上方 <code>src</code> 屬性。
+            </p>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <a class="btn btn--secondary" href="index.html">← 返回遊戲列表</a>
+          <a class="btn btn--primary" href="index.html">瀏覽其他作品</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 統一頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 電腦遊戲製作課程專題｜MakeCode Arcade &amp; Game:Bit</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4"/>
+            <path d="M8 12h4M10 10v4"/>
+            <circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="18.5" cy="13" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>MakeCode Arcade 專題展</span>
+      </a>
+      <nav class="top-nav" aria-label="主要導覽">
+        <a class="nav-link is-active" href="index.html">首頁</a>
+        <a class="nav-link" href="mario.html">瑪利歐吃香菇</a>
+        <a class="nav-link" href="asteroid.html">隕石危機</a>
+        <a class="nav-link" href="invaders.html">太空侵略者</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <!-- 主標頭 Hero -->
+      <section class="hero-section" aria-labelledby="page-title">
+        <span class="eyebrow-pill">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          課程成果展示
+        </span>
+        <h1 id="page-title" class="hero-title">
+          電腦遊戲製作課程專題<br>
+          <span class="accent-text">MakeCode Arcade / Game:Bit</span>
+        </h1>
+        <p class="hero-lead">
+          結合積木程式邏輯與掌機硬體操作，從角色設計、物理移動、碰撞偵測到計分機制，完整呈現三款可即時試玩的互動遊戲作品。
+        </p>
+        <div class="hero-meta">
+          <span class="meta-chip">共 3 款作品</span>
+          <span class="meta-chip">MakeCode Arcade 開發</span>
+          <span class="meta-chip">支援 Game:Bit 掌機</span>
+        </div>
+      </section>
+
+      <!-- 課程專題簡介 -->
+      <section class="content-card" aria-labelledby="intro-title">
+        <div class="section-header">
+          <div>
+            <h2 id="intro-title" class="section-title">專題簡介</h2>
+            <p class="section-subtitle">透過實作遊戲專案，學習核心運算思維與互動設計</p>
+          </div>
+          <span class="section-badge">Overview</span>
+        </div>
+        <p class="prose-text">
+          歡迎來到「電腦遊戲製作」課程成果展！本專題透過 Microsoft MakeCode Arcade 開發環境與 Game:Bit 掌機硬體，帶領同學一步步打造屬於自己的互動式遊戲。
+        </p>
+        <p class="prose-text">
+          點擊下方任一張遊戲卡片即可進入專屬介紹頁面，檢視完整的遊戲規格表，並直接在網頁中透過模擬器試玩體驗。
+        </p>
+      </section>
+
+      <!-- 遊戲列表區塊 -->
+      <section class="content-card" aria-labelledby="games-title">
+        <div class="section-header">
+          <div>
+            <h2 id="games-title" class="section-title">精選遊戲列表</h2>
+            <p class="section-subtitle">選擇一款遊戲進入專頁查看規格並開始試玩</p>
+          </div>
+          <span class="section-badge">3 Games</span>
+        </div>
+
+        <ul class="game-grid">
+          <!-- 遊戲 1：瑪利歐吃香菇 -->
+          <li class="game-card game-card--mario">
+            <div class="card-visual">
+              <span class="card-index">01</span>
+              <svg class="card-icon" viewBox="0 0 80 80" fill="none" role="img" aria-label="瑪利歐吃香菇插圖">
+                <path d="M12 42C12 24 25 12 40 12C55 12 68 24 68 42C68 46.4 64.4 50 60 50H20C15.6 50 12 46.4 12 42Z" fill="#f43f5e"/>
+                <circle cx="28" cy="30" r="6.5" fill="#fff1f2"/>
+                <circle cx="48" cy="24" r="5" fill="#fff1f2"/>
+                <circle cx="53" cy="37" r="6" fill="#fff1f2"/>
+                <rect x="26" y="48" width="28" height="20" rx="8" fill="#fde68a"/>
+                <rect x="33" y="54" width="3.8" height="7" rx="1.9" fill="#0f172a"/>
+                <rect x="43.2" y="54" width="3.8" height="7" rx="1.9" fill="#0f172a"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">掌上遊戲</span>
+              <h3 class="card-title">1. 瑪利歐吃香菇</h3>
+              <p class="card-desc">
+                操控瑪利歐吃掉香菇，同時閃避追逐而來的烏龜，挑戰倒數計時與生命值限制。
+              </p>
+              <a class="btn btn--mario" href="mario.html">查看遊戲介紹 →</a>
+            </div>
+          </li>
+
+          <!-- 遊戲 2：隕石危機 -->
+          <li class="game-card game-card--asteroid">
+            <div class="card-visual">
+              <span class="card-index">02</span>
+              <svg class="card-icon" viewBox="0 0 80 80" fill="none" role="img" aria-label="隕石危機插圖">
+                <path d="M52 28L69 12L63 32L52 28Z" fill="#fdba74"/>
+                <path d="M44 22L60 10L53 26L44 22Z" fill="#fb923c"/>
+                <path d="M18 44C18 30 28 20 41 20C54 20 62 29 62 42C62 55 52 64 38 64C25 64 18 56 18 44Z" fill="#ea580c"/>
+                <circle cx="32" cy="36" r="6" fill="#c2410c"/>
+                <circle cx="48" cy="46" r="7" fill="#c2410c"/>
+                <circle cx="35" cy="54" r="3.5" fill="#fb923c"/>
+                <circle cx="46" cy="30" r="3" fill="#fed7aa"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">射擊遊戲（Shoot ’em up）</span>
+              <h3 class="card-title">2. 隕石危機</h3>
+              <p class="card-desc">
+                操控太空船發射雷射擊碎隕石得分，同時閃避撞擊，挑戰更高速度與特殊武器。
+              </p>
+              <a class="btn btn--asteroid" href="asteroid.html">查看遊戲介紹 →</a>
+            </div>
+          </li>
+
+          <!-- 遊戲 3：太空侵略者 -->
+          <li class="game-card game-card--invaders">
+            <div class="card-visual">
+              <span class="card-index">03</span>
+              <svg class="card-icon" viewBox="0 0 80 80" fill="none" role="img" aria-label="太空侵略者插圖">
+                <path d="M40 12L54 44L40 38L26 44L40 12Z" fill="#059669"/>
+                <path d="M40 12L40 38L26 44L40 12Z" fill="#10b981"/>
+                <path d="M27 40L16 54L29 50L27 40Z" fill="#047857"/>
+                <path d="M53 40L64 54L51 50L53 40Z" fill="#047857"/>
+                <circle cx="40" cy="30" r="4.5" fill="#ecfdf5"/>
+                <path d="M35 50H45L42 66L40 70L38 66L35 50Z" fill="#34d399"/>
+                <circle cx="18" cy="22" r="3" fill="#6ee7b7"/>
+                <circle cx="62" cy="26" r="2.5" fill="#6ee7b7"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">射擊遊戲（Shoot ’em up）</span>
+              <h3 class="card-title">3. 太空侵略者</h3>
+              <p class="card-desc">
+                左右移動太空船發射子彈消滅外星人，每擊中得 10 分，挑戰三條生命與單發子彈限制。
+              </p>
+              <a class="btn btn--invaders" href="invaders.html">查看遊戲介紹 →</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- 統一頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 電腦遊戲製作課程專題｜MakeCode Arcade &amp; Game:Bit</p>
+    </div>
+  </footer>
+</body>
+</html>

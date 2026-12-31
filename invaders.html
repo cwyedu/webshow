@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>太空侵略者｜電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-invaders">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4"/>
+            <path d="M8 12h4M10 10v4"/>
+            <circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="18.5" cy="13" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>MakeCode Arcade 專題展</span>
+      </a>
+      <nav class="top-nav" aria-label="主要導覽">
+        <a class="nav-link" href="index.html">首頁</a>
+        <a class="nav-link" href="mario.html">瑪利歐吃香菇</a>
+        <a class="nav-link" href="asteroid.html">隕石危機</a>
+        <a class="nav-link is-active" href="invaders.html">太空侵略者</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="麵包屑">
+        <a href="index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <span>太空侵略者</span>
+      </nav>
+
+      <section class="game-hero" aria-labelledby="game-title">
+        <div class="game-hero-info">
+          <span class="game-badge">作品 03 • 射擊遊戲（Shoot ’em up）</span>
+          <h1 id="game-title" class="game-title">太空侵略者（Space Invaders）</h1>
+          <p class="prose-text">
+            本遊戲使用 Game:Bit 2.8 吋遊戲開發擴展板與 Microsoft MakeCode Arcade 製作。玩家操控太空船左右移動並發射子彈消滅所有外星人，每擊中敵人可得 10 分，同時挑戰會加速下降、隨機反擊的敵軍，以及單發子彈與三條生命的額外限制。
+          </p>
+        </div>
+
+        <div class="game-hero-visual" aria-hidden="true">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <path d="M40 12L54 44L40 38L26 44L40 12Z" fill="#059669"/>
+            <path d="M40 12L40 38L26 44L40 12Z" fill="#10b981"/>
+            <path d="M27 40L16 54L29 50L27 40Z" fill="#047857"/>
+            <path d="M53 40L64 54L51 50L53 40Z" fill="#047857"/>
+            <circle cx="40" cy="30" r="4.5" fill="#ecfdf5"/>
+            <path d="M35 50H45L42 66L40 70L38 66L35 50Z" fill="#34d399"/>
+            <circle cx="18" cy="22" r="3" fill="#6ee7b7"/>
+            <circle cx="62" cy="26" r="2.5" fill="#6ee7b7"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="spec-title">
+        <div class="section-header">
+          <div>
+            <h2 id="spec-title" class="section-title">遊戲規格表</h2>
+            <p class="section-subtitle">角色設定、玩法操作與難度設計一覽</p>
+          </div>
+          <span class="section-badge">Specification</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">規格</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">遊戲名稱</th>
+                <td>太空侵略者（Space Invaders）</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲類型</th>
+                <td>射擊遊戲（Shoot ’em up）</td>
+              </tr>
+              <tr>
+                <th scope="row">開發平台</th>
+                <td>Game:Bit 2.8 吋遊戲開發擴展板、Microsoft MakeCode Arcade</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲角色</th>
+                <td>太空船、子彈、外星人（敵人）、敵人子彈</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲目標</th>
+                <td>操控太空船發射子彈，消滅所有外星人以獲得勝利，避免被敵人攻擊</td>
+              </tr>
+              <tr>
+                <th scope="row">基本玩法</th>
+                <td>玩家用方向鍵左右移動太空船，用 A 鍵發射子彈；每擊中敵人可得 10 分</td>
+              </tr>
+              <tr>
+                <th scope="row">難度提升</th>
+                <td>敵人會左右移動並逐漸下降，碰到邊界後會加速；敵人會隨機反擊</td>
+              </tr>
+              <tr>
+                <th scope="row">額外挑戰</th>
+                <td>限制子彈數量（一次只能一顆）、敵人抵達底部即失敗、三條生命</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="play-title">
+        <div class="section-header">
+          <div>
+            <h2 id="play-title" class="section-title">線上試玩</h2>
+            <p class="section-subtitle">透過內嵌 MakeCode Arcade 模擬器立即體驗</p>
+          </div>
+          <span class="section-badge">Live Preview</span>
+        </div>
+
+        <div class="preview-window">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-amber"></span>
+              <span class="dot-green"></span>
+            </span>
+            <span class="window-label">太空侵略者 — 模擬器</span>
+          </div>
+
+          <div class="embed-stage">
+            <div style="max-width:520px;margin:0 auto;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;box-shadow:0 1px 2px rgba(15,23,42,0.05);overflow:hidden;">
+              <div style="position:relative;height:0;padding-bottom:117.6%;overflow:hidden;">
+                <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://arcade.makecode.com/---run?id=S53915-31443-92145-55601" title="太空侵略者 MakeCode Arcade 試玩畫面" allowfullscreen="allowfullscreen" sandbox="allow-popups allow-forms allow-scripts allow-same-origin" frameborder="0"></iframe>
+              </div>
+            </div>
+
+            <div class="controls-bar" aria-label="鍵盤操作說明">
+              <span class="kbd-group"><kbd class="kbd">↑↓←→</kbd> / <kbd class="kbd">WASD</kbd> 移動</span>
+              <span class="kbd-group"><kbd class="kbd">Space</kbd> / <kbd class="kbd">Z</kbd> A 鈕</span>
+              <span class="kbd-group"><kbd class="kbd">X</kbd> B 鈕</span>
+            </div>
+
+            <p class="embed-note">
+              已嵌入太空侵略者的 MakeCode Arcade 模擬器（<code>S53915-31443-92145-55601</code>）。點擊模擬器畫面即可開始遊玩。
+            </p>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <a class="btn btn--secondary" href="asteroid.html">← 上一款：隕石危機</a>
+          <a class="btn btn--primary" href="index.html">返回首頁 →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 電腦遊戲製作課程專題｜MakeCode Arcade &amp; Game:Bit</p>
+    </div>
+  </footer>
+</body>
+</html>

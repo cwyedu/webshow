@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>瑪利歐吃香菇｜電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-mario">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4"/>
+            <path d="M8 12h4M10 10v4"/>
+            <circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="18.5" cy="13" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>MakeCode Arcade 專題展</span>
+      </a>
+      <nav class="top-nav" aria-label="主要導覽">
+        <a class="nav-link" href="index.html">首頁</a>
+        <a class="nav-link is-active" href="mario.html">瑪利歐吃香菇</a>
+        <a class="nav-link" href="asteroid.html">隕石危機</a>
+        <a class="nav-link" href="invaders.html">太空侵略者</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="麵包屑">
+        <a href="index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <span>瑪利歐吃香菇</span>
+      </nav>
+
+      <section class="game-hero" aria-labelledby="game-title">
+        <div class="game-hero-info">
+          <span class="game-badge">作品 01 • 掌上遊戲</span>
+          <h1 id="game-title" class="game-title">瑪利歐遊戲</h1>
+          <p class="prose-text">
+            本遊戲使用 Game:Bit 2.8 吋遊戲開發擴展板與 Microsoft MakeCode Arcade 製作。玩家將操控瑪利歐在地圖中移動，努力吃掉香菇得分，同時靈活躲避追逐而來的烏龜，並挑戰倒數計時與生命值限制。
+          </p>
+        </div>
+
+        <div class="game-hero-visual" aria-hidden="true">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <path d="M12 42C12 24 25 12 40 12C55 12 68 24 68 42C68 46.4 64.4 50 60 50H20C15.6 50 12 46.4 12 42Z" fill="#f43f5e"/>
+            <circle cx="28" cy="30" r="6.5" fill="#fff1f2"/>
+            <circle cx="48" cy="24" r="5" fill="#fff1f2"/>
+            <circle cx="53" cy="37" r="6" fill="#fff1f2"/>
+            <rect x="26" y="48" width="28" height="20" rx="8" fill="#fde68a"/>
+            <rect x="33" y="54" width="3.8" height="7" rx="1.9" fill="#0f172a"/>
+            <rect x="43.2" y="54" width="3.8" height="7" rx="1.9" fill="#0f172a"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="spec-title">
+        <div class="section-header">
+          <div>
+            <h2 id="spec-title" class="section-title">遊戲規格表</h2>
+            <p class="section-subtitle">角色設定、玩法操作與難度設計一覽</p>
+          </div>
+          <span class="section-badge">Specification</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">規格</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">遊戲名稱</th>
+                <td>瑪利歐遊戲</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲類型</th>
+                <td>掌上遊戲</td>
+              </tr>
+              <tr>
+                <th scope="row">開發平台</th>
+                <td>Game:Bit 2.8 吋遊戲開發擴展板、Microsoft MakeCode Arcade</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲角色</th>
+                <td>瑪利歐、香菇、烏龜</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲目標</th>
+                <td>控制瑪利歐吃掉香菇，同時躲避烏龜</td>
+              </tr>
+              <tr>
+                <th scope="row">基本玩法</th>
+                <td>玩家操控瑪利歐，移動以吃香菇並躲避烏龜</td>
+              </tr>
+              <tr>
+                <th scope="row">難度提升</th>
+                <td>增加倒數計時和生命值；讓烏龜追著瑪利歐跑</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="play-title">
+        <div class="section-header">
+          <div>
+            <h2 id="play-title" class="section-title">線上試玩</h2>
+            <p class="section-subtitle">透過內嵌 MakeCode Arcade 模擬器立即體驗</p>
+          </div>
+          <span class="section-badge">Live Preview</span>
+        </div>
+
+        <div class="preview-window">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-amber"></span>
+              <span class="dot-green"></span>
+            </span>
+            <span class="window-label">瑪利歐吃香菇 — 模擬器</span>
+          </div>
+
+          <div class="embed-stage">
+            <div style="max-width:520px;margin:0 auto;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;box-shadow:0 1px 2px rgba(15,23,42,0.05);overflow:hidden;">
+              <div style="position:relative;height:0;padding-bottom:117.6%;overflow:hidden;">
+                <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://arcade.makecode.com/---run?id=S36579-85908-47694-14188" title="瑪利歐遊戲 MakeCode Arcade 試玩畫面" allowfullscreen="allowfullscreen" sandbox="allow-popups allow-forms allow-scripts allow-same-origin" frameborder="0"></iframe>
+              </div>
+            </div>
+
+            <div class="controls-bar" aria-label="鍵盤操作說明">
+              <span class="kbd-group"><kbd class="kbd">↑↓←→</kbd> / <kbd class="kbd">WASD</kbd> 移動</span>
+              <span class="kbd-group"><kbd class="kbd">Space</kbd> / <kbd class="kbd">Z</kbd> A 鈕</span>
+              <span class="kbd-group"><kbd class="kbd">X</kbd> B 鈕</span>
+            </div>
+
+            <p class="embed-note">
+              已嵌入瑪利歐遊戲的 MakeCode Arcade 模擬器（<code>S36579-85908-47694-14188</code>）。點擊模擬器畫面即可開始遊玩。
+            </p>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <a class="btn btn--secondary" href="index.html">← 返回遊戲列表</a>
+          <a class="btn btn--asteroid" href="asteroid.html">下一款：隕石危機 →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 電腦遊戲製作課程專題｜MakeCode Arcade &amp; Game:Bit</p>
+    </div>
+  </footer>
+</body>
+</html>
+
